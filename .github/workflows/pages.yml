@@ -41,7 +41,7 @@ jobs:
       - name: Stage static site
         run: |
           mkdir -p _site
-          cp index.html styles.css .nojekyll _site/
+          cp index.html styles.css favicon.ico favicon.svg .nojekyll _site/
           cp -r src _site/src
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
