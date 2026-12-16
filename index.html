@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EXML — Real-Time macOS XML Studio &amp; Vector Previewer</title>
+  <meta name="description" content="A monochrome developer studio for real-time XML editing, Android Studio VectorDrawable & SVG rendering, DOM tree inspection, XPath querying, XML diffing, and JSON export." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=IBM+Plex+Mono:wght@400;500&family=JetBrains+Mono:ital,wght@0,400;0,500;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body data-view="home">
+  <div class="monochrome-grain" aria-hidden="true"></div>
+  <div class="custom-cursor-wrap" id="customCursorWrap" hidden aria-hidden="true">
+    <div class="custom-cursor-dot" id="customCursorDot"></div>
+    <div class="custom-cursor-ring" id="customCursorRing"></div>
+  </div>
+
+  <!-- =======================================================================
+       HOME VIEW — Lumas-inspired Monochrome Editorial Landing Page
+       ======================================================================= -->
+  <div id="homeView" class="home-view">
+    <div class="scroll-progress-line" id="scrollProgressLine" aria-hidden="true"></div>
+
+    <!-- Floating Scroll-Morphing Pill Navbar -->
+    <header class="lumas-nav-wrap" id="lumasNavWrap">
+      <div class="lumas-nav-pill" id="lumasNavPill">
+        <a href="#top" class="lumas-brand">
+          <span class="lumas-brand-badge" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
+              <path d="M5.25 4.25L2 8L5.25 11.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M10.75 4.25L14 8L10.75 11.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M9 3.5L7 12.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="lumas-brand-name">EXML</span>
+        </a>
+
+        <nav class="lumas-nav-links" aria-label="Primary navigation">
+          <a href="#top" class="lumas-nav-link is-active" data-nav="top">Overview</a>
+          <a href="#workbench-preview" class="lumas-nav-link" data-nav="workbench-preview">Workbench</a>
+          <a href="#pillars" class="lumas-nav-link" data-nav="pillars">Architecture</a>
+          <a href="#features" class="lumas-nav-link" data-nav="features">Features</a>
+          <a href="#faq" class="lumas-nav-link" data-nav="faq">Questions</a>
+        </nav>
+
+        <div class="lumas-nav-actions">
+          <button type="button" class="lumas-theme-switch" id="homeThemeToggle" aria-label="Toggle dark or light theme" title="Toggle theme (Ctrl+Shift+T)">
+            <span class="lumas-theme-opt is-dark" data-theme-opt="dark" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+              </svg>
+            </span>
+            <span class="lumas-theme-opt is-light" data-theme-opt="light" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+              </svg>
+            </span>
+          </button>
+
+          <button type="button" class="lumas-cta-pill btn-monochrome" id="navGoToEditor">
+            <span>Go to Editor</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 17 17 7"></path>
+              <path d="M7 7h10v10"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- HERO SECTION -->
+      <section class="home-hero hero-atmosphere" aria-label="EXML hero">
+        <div class="architectural-grid home-hero-grid" aria-hidden="true"></div>
+
+        <div class="home-hero-inner">
+          <div class="home-hero-copy">
+            <div class="lumas-eyebrow">
+              <span class="lumas-eyebrow-dot" aria-hidden="true"></span>
+              <span>EXML Studio · v2.5 · Real-Time XML &amp; Vector Workbench</span>
+            </div>
+
+            <h1 class="home-hero-title" data-split-headline data-immediate>
+              The XML studio that previews in real time
+            </h1>
+
+            <p class="home-hero-sub">
+              Paste code in macOS style or import files directly. Inspect live DOM trees, render Android Studio VectorDrawables and SVGs, compare diffs, evaluate XPath, and export JSON in one silent workspace.
+            </p>
+
+            <div class="home-hero-ctas">
+              <button type="button" class="lumas-btn-primary btn-monochrome" id="heroGetStarted">
+                <span>Get Started</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14"></path>
+                  <path d="m12 5 7 7-7 7"></path>
+                </svg>
+              </button>
+
+              <button type="button" class="lumas-btn-secondary btn-monochrome" id="heroGoEditor">
+                <span>Go to Editor</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 17 17 7"></path>
+                  <path d="M7 7h10v10"></path>
+                </svg>
+              </button>
+
+              <button type="button" class="lumas-btn-ghost btn-monochrome" id="heroImportFile">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="17 8 12 3 7 8"></polyline>
+                  <line x1="12" y1="3" x2="12" y2="15"></line>
+                </svg>
+                <span>Import File</span>
+              </button>
+            </div>
+
+            <div class="home-hero-meta">
+              <span>Zero server upload</span>
+              <span aria-hidden="true">·</span>
+              <span>macOS-grade code editor</span>
+              <span aria-hidden="true">·</span>
+              <span>Android Vector &amp; SVG ready</span>
+            </div>
+          </div>
+
+          <!-- 4-Card Interactive Stacked Deck (Lumas Signature) -->
+          <div class="hero-deck" id="heroDeck" aria-label="Core capabilities deck">
+            <article class="hero-fan-card card-monochrome" data-deck-open="workspace">
+              <div class="deck-card-top">
+                <span class="deck-eyebrow">01 · Editor</span>
+                <span class="deck-badge">macOS Style</span>
+              </div>
+              <h3>Syntax, gutter &amp; auto-tag</h3>
+              <p>Line-numbered editor with instant formatting, comment toggle, and error jumping.</p>
+            </article>
+
+            <article class="hero-fan-card card-monochrome" data-deck-open="android">
+              <div class="deck-card-top">
+                <span class="deck-eyebrow">02 · Vector</span>
+                <span class="deck-badge">Android + SVG</span>
+              </div>
+              <h3>Live VectorDrawable canvas</h3>
+              <p>Renders <code>&lt;vector&gt;</code> dp paths, #AARRGGBB colors, groups, and SVGs live.</p>
+            </article>
+
+            <article class="hero-fan-card card-monochrome" data-deck-open="plist">
+              <div class="deck-card-top">
+                <span class="deck-eyebrow">03 · Inspect</span>
+                <span class="deck-badge">XPath 1.0</span>
+              </div>
+              <h3>DOM tree &amp; node inspector</h3>
+              <p>Collapsible tree, XPath evaluation, attribute badges, and double-click line jump.</p>
+            </article>
+
+            <article class="hero-fan-card card-monochrome" data-deck-open="pom">
+              <div class="deck-card-top">
+                <span class="deck-eyebrow">04 · Compare</span>
+                <span class="deck-badge">Diff + JSON</span>
+              </div>
+              <h3>Line diff, snapshots &amp; JSON</h3>
+              <p>Diff against baseline snapshots, convert to JSON, or export clean SVG &amp; XML.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- EMBEDDED INTERACTIVE WORKBENCH PREVIEW -->
+      <section id="workbench-preview" class="home-section home-section-alt">
+        <div class="home-container">
+          <div class="section-head-row">
+            <div data-reveal>
+              <p class="section-eyebrow">Interactive preview</p>
+              <h2 class="section-heading" data-split-headline>See every tag, vector, and node update as you type</h2>
+            </div>
+            <button type="button" class="lumas-btn-primary btn-monochrome" id="showcaseOpenEditor">
+              <span>Open in Full Editor</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </button>
+          </div>
+
+          <div class="home-stage-frame">
+            <div class="stage-titlebar">
+              <div class="stage-titlebar-left">
+                <div class="traffic-lights" aria-hidden="true">
+                  <span class="tl tl-close"></span>
+                  <span class="tl tl-min"></span>
+                  <span class="tl tl-max"></span>
+                </div>
+                <span class="stage-filename" id="homeStageFilename">ic_shield_badge.xml</span>
+              </div>
+
+              <div class="stage-tabs" id="homeStageModeTabs" role="tablist" aria-label="Home preview mode">
+                <button type="button" class="stage-tab is-active" role="tab" aria-selected="true" data-home-mode="rendered">Rendered</button>
+                <button type="button" class="stage-tab" role="tab" aria-selected="false" data-home-mode="tree">Tree</button>
+                <button type="button" class="stage-tab" role="tab" aria-selected="false" data-home-mode="json">JSON</button>
+              </div>
+
+              <div class="stage-titlebar-right">
+                <span class="status-pill is-valid" id="homeStageStatus">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  <span id="homeStageStatusText">Valid XML</span>
+                </span>
+                <button type="button" class="mini-btn" id="homeStageEditThis">Open in Full Editor →</button>
+              </div>
+            </div>
+
+            <div class="stage-app-body">
+              <aside class="stage-rail" aria-label="Home workbench presets">
+                <div class="stage-rail-label">Presets</div>
+                <div class="stage-rail-list" id="homeStageTabs">
+                  <button type="button" class="stage-rail-btn is-active" data-home-sample="android">
+                    <span>Android Vector</span>
+                    <kbd>.xml</kbd>
+                  </button>
+                  <button type="button" class="stage-rail-btn" data-home-sample="svg">
+                    <span>SVG Vector</span>
+                    <kbd>.svg</kbd>
+                  </button>
+                  <button type="button" class="stage-rail-btn" data-home-sample="workspace">
+                    <span>App Config</span>
+                    <kbd>.xml</kbd>
+                  </button>
+                  <button type="button" class="stage-rail-btn" data-home-sample="plist">
+                    <span>macOS Plist</span>
+                    <kbd>.plist</kbd>
+                  </button>
+                  <button type="button" class="stage-rail-btn" data-home-sample="rss">
+                    <span>RSS Feed</span>
+                    <kbd>.xml</kbd>
+                  </button>
+                  <button type="button" class="stage-rail-btn" data-home-sample="pom">
+                    <span>Maven POM</span>
+                    <kbd>.xml</kbd>
+                  </button>
+                </div>
+
+                <div class="stage-rail-actions">
+                  <button type="button" class="stage-rail-action" id="homeStageFormat">Format XML</button>
+                  <button type="button" class="stage-rail-action" id="homeStageImport">Import File...</button>
+                </div>
+              </aside>
+
+              <div class="stage-split">
+                <div class="stage-editor-wrap">
+                  <pre class="stage-code" aria-hidden="true"><code id="homeStageCode"></code></pre>
+                  <textarea
+                    id="homeStageInput"
+                    class="stage-textarea"
+                    spellcheck="false"
+                    autocapitalize="off"
+                    autocomplete="off"
+                    autocorrect="off"
+                    wrap="off"
+                    aria-label="Home interactive XML editor"
+                  ></textarea>
+                </div>
+                <div class="stage-preview" id="homeStagePreview"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- DUAL OPPOSING SCROLL MANIFESTO (Lumas velocity-skew physics) -->
+      <section class="home-marquee-section" id="manifestoSection" aria-label="Supported formats and instruments">
+        <div class="manifesto-row" id="manifestoRow1">
+          <span class="marquee-item">Android VectorDrawable</span>
+          <span class="marquee-pill">dp + #AARRGGBB</span>
+          <span class="marquee-item">W3C SVG 2.0 Canvas</span>
+          <span class="marquee-pill">Live Zoom</span>
+          <span class="marquee-item">macOS Code Styling</span>
+          <span class="marquee-pill">Zero Latency</span>
+          <span class="marquee-item">Apple Property Lists</span>
+          <span class="marquee-pill">Typed Tables</span>
+        </div>
+        <div class="manifesto-row" id="manifestoRow2">
+          <span class="marquee-item">XPath 1.0 Evaluator</span>
+          <span class="marquee-pill">⌘K Query</span>
+          <span class="marquee-item">Line-by-Line XML Diff</span>
+          <span class="marquee-pill">Baseline Compare</span>
+          <span class="marquee-item">Snapshot History</span>
+          <span class="marquee-pill">Local Checkpoints</span>
+          <span class="marquee-item">Instant JSON &amp; SVG Export</span>
+          <span class="marquee-pill">100% Client-Side</span>
+        </div>
+      </section>
+
+      <!-- STICKY ARCHITECTURE PILLARS (Lumas ScrollTrigger sync) -->
+      <section id="pillars" class="home-section home-section-alt">
+        <div class="home-container sticky-pillars-grid">
+          <div class="sticky-pillars-left" data-reveal>
+            <p class="section-eyebrow">Architecture of precision</p>
+            <h2 class="section-heading" data-split-headline>Built for fast inspection and vector craft</h2>
+
+            <div class="pillar-display-card" id="pillarDisplayCard">
+              <div class="pillar-display-head">
+                <span class="pillar-index" id="pillarIndexLabel">Pillar 01 / 04</span>
+                <span class="pillar-metric" id="pillarMetricBadge">&lt; 2ms Parse</span>
+              </div>
+              <div class="pillar-bars" id="pillarBars">
+                <button type="button" class="pillar-bar is-active" data-pillar-idx="0" aria-label="Select Pillar 1"><span></span></button>
+                <button type="button" class="pillar-bar" data-pillar-idx="1" aria-label="Select Pillar 2"><span></span></button>
+                <button type="button" class="pillar-bar" data-pillar-idx="2" aria-label="Select Pillar 3"><span></span></button>
+                <button type="button" class="pillar-bar" data-pillar-idx="3" aria-label="Select Pillar 4"><span></span></button>
+              </div>
+              <h3 class="pillar-active-title" id="pillarActiveTitle">macOS Syntax &amp; Zero-Lag Gutter</h3>
+              <div class="pillar-tags" id="pillarActiveTags">
+                <span>Live Highlighting</span>
+                <span>Auto-Tag</span>
+                <span>⌘/ Comment</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pillars-list" id="pillarsList">
+            <article class="pillar-card is-active card-monochrome" data-pillar-card="0" data-cursor="expand">
+              <div class="pillar-card-meta"><span>01</span><span>Editor Core</span></div>
+              <h3>macOS Syntax &amp; Zero-Lag Gutter</h3>
+              <p>Character-aligned syntax highlighting, active line tracking, Tab indentation, auto-closing tags, and exact line/column error jumping.</p>
+            </article>
+            <article class="pillar-card card-monochrome" data-pillar-card="1" data-cursor="expand">
+              <div class="pillar-card-meta"><span>02</span><span>Vector Engine</span></div>
+              <h3>Android VectorDrawable &amp; SVG Live</h3>
+              <p>Converts Android <code>dp</code> dimensions, <code>#AARRGGBB</code> colors, <code>&lt;group&gt;</code> transforms, and gradients into a live SVG canvas.</p>
+            </article>
+            <article class="pillar-card card-monochrome" data-pillar-card="2" data-cursor="expand">
+              <div class="pillar-card-meta"><span>03</span><span>DOM &amp; Query</span></div>
+              <h3>Structured Tree &amp; XPath 1.0</h3>
+              <p>Inspect attributes and paths, filter nodes with full XPath expressions, and double-click any node to jump straight to its source line.</p>
+            </article>
+            <article class="pillar-card card-monochrome" data-pillar-card="3" data-cursor="expand">
+              <div class="pillar-card-meta"><span>04</span><span>Diff &amp; Export</span></div>
+              <h3>Snapshots, Line Diff &amp; Multi-Export</h3>
+              <p>Compare against baseline snapshots or external XML files, convert to JSON, and export clean <code>.xml</code>, <code>.json</code>, or <code>.svg</code> files.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ASYMMETRIC BENTO FEATURES GRID -->
+      <section id="features" class="home-section">
+        <div class="home-container">
+          <div class="section-head" data-reveal>
+            <p class="section-eyebrow">Built-in instruments</p>
+            <h2 class="section-heading" data-split-headline>Every tool an XML &amp; mobile engineer needs, unified</h2>
+          </div>
+
+          <div class="bento-grid">
+            <article class="bento-card bento-wide bento-parallax-cell card-monochrome" data-tilt-card data-cursor="expand">
+              <div class="bento-card-top">
+                <span class="bento-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="16 18 22 12 16 6"></polyline>
+                    <polyline points="8 6 2 12 8 18"></polyline>
+                  </svg>
+                </span>
+                <span class="bento-tag">01 · macOS Editor</span>
+              </div>
+              <h3>Paste, format, auto-close, and comment at keyboard speed</h3>
+              <p>Synchronized line-number gutter, active line tracking, Tab indentation, auto-closing XML tags, <code>⌘/</code> comment toggling, <code>⌘⇧F</code> pretty-printer, minifier, and exact line/column error jumping.</p>
+              <div class="bento-foot">
+                <span>Ctrl/Cmd + / · Ctrl/Cmd + Shift + F</span>
+                <button type="button" class="bento-link" data-open-editor="workspace">Launch Editor →</button>
+              </div>
+            </article>
+
+            <article class="bento-card bento-parallax-cell card-monochrome" data-tilt-card data-cursor="expand">
+              <div class="bento-card-top">
+                <span class="bento-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2 2 7l10 5 10-5-10-5Z"></path>
+                    <path d="m2 17 10 5 10-5"></path>
+                    <path d="m2 12 10 5 10-5"></path>
+                  </svg>
+                </span>
+                <span class="bento-tag">02 · Vector Live</span>
+              </div>
+              <h3>Android Studio &amp; SVG Renderer</h3>
+              <p>Live renders <code>&lt;vector&gt;</code> dp dimensions, <code>#AARRGGBB</code> alpha hex colors, nested <code>&lt;group&gt;</code> transforms, clip-paths, and gradients with 1-click SVG export.</p>
+              <div class="bento-foot">
+                <span>Checker · Dark · Light</span>
+                <button type="button" class="bento-link" data-open-editor="android">Try Vector →</button>
+              </div>
+            </article>
+
+            <article class="bento-card bento-parallax-cell card-monochrome" data-tilt-card data-cursor="expand">
+              <div class="bento-card-top">
+                <span class="bento-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.3-4.3"></path>
+                  </svg>
+                </span>
+                <span class="bento-tag">03 · Tree + XPath</span>
+              </div>
+              <h3>Interactive Tree &amp; XPath 1.0</h3>
+              <p>Inspect nodes, copy exact XPaths, filter with full XPath expressions like <code>//path[@android:name]</code> or <code>count(//item)</code>, and double-click to jump to source lines.</p>
+              <div class="bento-foot">
+                <span>Cmd+K Quick Filter</span>
+                <button type="button" class="bento-link" data-open-editor="plist">Inspect Tree →</button>
+              </div>
+            </article>
+
+            <article class="bento-card bento-wide bento-parallax-cell card-monochrome" data-tilt-card data-cursor="expand">
+              <div class="bento-card-top">
+                <span class="bento-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3v18"></path>
+                    <rect width="7" height="7" x="3" y="5" rx="1"></rect>
+                    <rect width="7" height="7" x="14" y="12" rx="1"></rect>
+                  </svg>
+                </span>
+                <span class="bento-tag">04 · Diff + History + JSON</span>
+              </div>
+              <h3>Line-by-line XML Diff, Local Snapshots &amp; Multi-Format Export</h3>
+              <p>Capture baseline snapshots in your browser, compare current edits against a baseline or another XML file line by line, convert XML payloads to highlighted JSON, and download <code>.xml</code>, <code>.json</code>, or <code>.svg</code>.</p>
+              <div class="bento-foot">
+                <span>100% Client-Side</span>
+                <button type="button" class="bento-link" data-open-diff="true">Open Diff Mode →</button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ ACCORDION -->
+      <section id="faq" class="home-section home-section-alt">
+        <div class="home-container home-faq-wrap">
+          <div class="section-head" data-reveal>
+            <p class="section-eyebrow">Questions</p>
+            <h2 class="section-heading" data-split-headline>Everything about EXML</h2>
+          </div>
+
+          <div class="faq-list" id="homeFaqList">
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="true">
+                <span>Does EXML upload my XML files anywhere?</span>
+                <span class="faq-plus" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-answer" data-open="true">
+                <div>
+                  <p>No. Parsing, syntax highlighting, Android Vector conversion, XPath evaluation, diffing, and JSON export all run 100% locally in your browser. Your files never leave your machine.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span>How does Android Studio VectorDrawable rendering work?</span>
+                <span class="faq-plus" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-answer" data-open="false">
+                <div>
+                  <p>EXML detects <code>&lt;vector xmlns:android="..."&gt;</code> automatically and translates <code>dp</code> dimensions, <code>viewportWidth/Height</code>, <code>#AARRGGBB</code> alpha colors, <code>&lt;group&gt;</code> transforms, <code>&lt;clip-path&gt;</code>, and gradients into a live SVG canvas with Copy SVG export.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span>Which file formats can I import or drag &amp; drop?</span>
+                <span class="faq-plus" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-answer" data-open="false">
+                <div>
+                  <p>Drop or import <code>.xml</code>, <code>.svg</code>, <code>.plist</code>, <code>.xsd</code>, <code>.xsl</code>, <code>.rss</code>, <code>.atom</code>, <code>.xhtml</code>, <code>.kml</code>, <code>.gpx</code>, or Maven <code>pom.xml</code> files anywhere onto the workbench.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span>What is included in Get Started &amp; Diff Mode?</span>
+                <span class="faq-plus" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-answer" data-open="false">
+                <div>
+                  <p>Get Started lets you launch directly from curated presets, paste from clipboard, or import a file. Inside the editor, Diff Mode lets you set a baseline snapshot or compare against formatted XML line by line.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FINAL CTA + LUMAS-STYLE GIANT FOOTER WORDMARK -->
+      <section class="home-final-cta">
+        <div class="home-container home-final-inner" data-reveal>
+          <p class="section-eyebrow">Built for Speed · Client-Side · macOS Craft</p>
+          <h2 class="final-cta-heading" data-split-headline>Step into your XML workbench</h2>
+          <p class="final-cta-sub">
+            Paste code, drop a file, inspect trees, render Android vectors, and export clean outputs in seconds.
+          </p>
+          <div class="home-hero-ctas justify-center">
+            <button type="button" class="lumas-btn-primary btn-monochrome" id="footerGetStarted">
+              <span>Get Started</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </button>
+            <button type="button" class="lumas-btn-secondary btn-monochrome" id="footerGoEditor">
+              <span>Go to Editor</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 17 17 7"></path>
+                <path d="M7 7h10v10"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <footer class="home-footer">
+          <div class="home-footer-bar">
+            <span>EXML Studio · Real-Time XML &amp; Vector Workbench</span>
+            <div class="home-footer-links">
+              <a href="#workbench-preview">Workbench</a>
+              <a href="#features">Features</a>
+              <a href="#faq">Questions</a>
+              <button type="button" class="footer-link-btn" id="footerOpenEditorLink">Editor</button>
+            </div>
+          </div>
+          <div class="footer-wordmark" aria-hidden="true">EXML</div>
+        </footer>
+      </section>
+    </main>
+  </div>
+
+  <!-- =======================================================================
+       QUICK-START MODAL ("Get Started" Drawer/Modal)
+       ======================================================================= -->
+  <div class="modal-backdrop" id="getStartedModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="getStartedTitle">
+      <div class="modal-head">
+        <div>
+          <p class="section-eyebrow">Quick Start</p>
+          <h2 id="getStartedTitle">Choose how you want to start</h2>
+        </div>
+        <button type="button" class="icon-btn" id="btnCloseModal" aria-label="Close quick start dialog">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-actions-grid">
+        <button type="button" class="modal-action-tile" id="qsBlank">
+          <strong>Blank XML Canvas</strong>
+          <span>Start typing or paste raw XML code</span>
+        </button>
+        <button type="button" class="modal-action-tile" id="qsPaste">
+          <strong>Paste from Clipboard</strong>
+          <span>Import clipboard XML &amp; preview immediately</span>
+        </button>
+        <button type="button" class="modal-action-tile" id="qsImport">
+          <strong>Import Local File</strong>
+          <span>Open .xml, .svg, .plist, or Android Vector</span>
+        </button>
+      </div>
+
+      <div class="modal-presets-label">Or start from a template</div>
+      <div class="modal-presets-grid" id="modalPresetsGrid"></div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       EDITOR VIEW — Full macOS Workbench
+       ======================================================================= -->
+  <div id="editorView" class="desktop-stage" hidden>
+    <main class="macos-window" id="macosWindow" aria-label="EXML Workbench">
+      <!-- Top macOS Titlebar -->
+      <header class="titlebar">
+        <div class="titlebar-left">
+          <div class="traffic-lights" aria-label="Window controls">
+            <button type="button" class="tl tl-close" id="btnClearDoc" title="Clear document" aria-label="Clear document"></button>
+            <button type="button" class="tl tl-min" id="btnCompactMode" title="Toggle compact inspector" aria-label="Toggle compact inspector"></button>
+            <button type="button" class="tl tl-max" id="btnFullscreen" title="Toggle full window" aria-label="Toggle full window"></button>
+          </div>
+
+          <button type="button" class="mini-btn home-back-btn" id="btnBackHome" title="Back to Home">
+            ← Home
+          </button>
+
+          <button type="button" class="icon-btn" id="btnToggleSidebar" title="Toggle Explorer Sidebar (Ctrl/Cmd+B)" aria-pressed="true" aria-label="Toggle Explorer sidebar">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="18" height="18" x="3" y="3" rx="2"></rect>
+              <path d="M9 3v18"></path>
+            </svg>
+          </button>
+
+          <div class="doc-identity">
+            <span class="app-mark" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
+                <path d="M5.25 4.25L2 8L5.25 11.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M10.75 4.25L14 8L10.75 11.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M9 3.5L7 12.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="app-name">EXML</span>
+            <span class="sep-slash" aria-hidden="true">/</span>
+            <span class="file-name" id="fileNameLabel">workspace.xml</span>
+            <span class="dirty-dot" id="dirtyDot" hidden title="Modified"></span>
+          </div>
+        </div>
+
+        <nav class="sample-pills" id="samplePills" aria-label="Sample XML presets"></nav>
+
+        <div class="titlebar-right">
+          <button type="button" class="mini-btn" id="btnOpenTemplates" title="Open Quick-Start templates">Templates</button>
+
+          <button type="button" class="status-pill is-valid" id="statusPill" title="XML validation status">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="statusText">Valid XML</span>
+          </button>
+
+          <button type="button" class="icon-btn" id="btnThemeToggle" title="Toggle light/dark appearance (Ctrl+Shift+T)" aria-label="Toggle light or dark theme">
+            <svg id="themeIconSun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <svg id="themeIconMoon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" hidden>
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Secondary Unified Toolbar -->
+      <div class="toolbar">
+        <div class="toolbar-group toolbar-editor">
+          <input type="file" id="fileInput" accept=".xml,.svg,.plist,.xhtml,.xsd,.xsl,.xslt,.rss,.atom,.wsdl,.kml,.gpx,.txt,text/xml,application/xml,image/svg+xml" hidden />
+          <input type="file" id="compareFileInput" accept=".xml,.svg,.plist,.xhtml,.xsd,.xsl,.xslt,.rss,.atom,.txt,text/xml,application/xml" hidden />
+
+          <button type="button" class="tb-btn tb-primary" id="btnImport" title="Import XML file (Ctrl/Cmd+O)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="17 8 12 3 7 8"></polyline>
+              <line x1="12" y1="3" x2="12" y2="15"></line>
+            </svg>
+            <span>Import</span>
+          </button>
+
+          <button type="button" class="tb-btn" id="btnPaste" title="Paste XML from clipboard">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="8" height="4" x="8" y="2" rx="1" ry="1"></rect>
+              <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+            </svg>
+            <span>Paste</span>
+          </button>
+
+          <span class="tb-divider" aria-hidden="true"></span>
+
+          <button type="button" class="tb-btn" id="btnFormat" title="Format XML (Ctrl/Cmd+Shift+F)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="21" y1="6" x2="3" y2="6"></line>
+              <line x1="15" y1="12" x2="3" y2="12"></line>
+              <line x1="17" y1="18" x2="3" y2="18"></line>
+            </svg>
+            <span>Format</span>
+          </button>
+
+          <button type="button" class="tb-btn" id="btnMinify" title="Minify XML">
+            <span>Minify</span>
+          </button>
+
+          <button type="button" class="tb-btn tb-compact" id="btnIndentToggle" title="Toggle indentation spaces">2 sp</button>
+          <button type="button" class="tb-btn tb-compact" id="btnWrapToggle" title="Toggle line wrap" aria-pressed="false">Wrap</button>
+          <button type="button" class="tb-btn tb-compact" id="btnAutoTagToggle" title="Auto-close XML tags on >" aria-pressed="true">Auto-Tag</button>
+          <button type="button" class="tb-btn tb-compact" id="btnFontDec" title="Decrease font size">A-</button>
+          <button type="button" class="tb-btn tb-compact" id="btnFontInc" title="Increase font size">A+</button>
+
+          <span class="tb-divider" aria-hidden="true"></span>
+
+          <button type="button" class="tb-btn" id="btnSaveSnapshot" title="Save local snapshot checkpoint">
+            <span>Snapshot</span>
+          </button>
+          <button type="button" class="tb-btn" id="btnCopySource" title="Copy raw XML">
+            <span>Copy</span>
+          </button>
+          <button type="button" class="tb-btn" id="btnDownload" title="Export XML / JSON / SVG (Ctrl/Cmd+S)">
+            <span>Export</span>
+          </button>
+        </div>
+
+        <div class="toolbar-group toolbar-preview">
+          <div class="segmented-control" role="tablist" aria-label="Preview mode">
+            <button type="button" class="seg-btn is-active" role="tab" aria-selected="true" data-mode="tree">Tree</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-mode="rendered">Rendered</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-mode="formatted">Formatted</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-mode="json">JSON</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-mode="diff">Diff</button>
+          </div>
+
+          <div class="search-box" id="searchBox">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </svg>
+            <input type="search" id="searchInput" placeholder="Filter tag, attr, //xpath" aria-label="Filter XML nodes or XPath" />
+            <span class="search-count" id="searchCount" hidden>0</span>
+            <kbd class="keycap">⌘K</kbd>
+          </div>
+        </div>
+      </div>
+
+      <!-- VS Code Layout: Left Explorer Sidebar + Right Tabs & Split Workbench -->
+      <div class="editor-layout" id="editorLayout">
+        <aside class="vscode-sidebar" id="editorSidebar" aria-label="File Explorer">
+          <div class="sidebar-header">
+            <span class="sidebar-title">Explorer</span>
+            <div class="sidebar-actions">
+              <button type="button" class="sidebar-action-btn" id="btnNewFile" title="New File" aria-label="New File">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="12" y1="18" x2="12" y2="12"></line>
+                  <line x1="9" y1="15" x2="15" y2="15"></line>
+                </svg>
+              </button>
+              <button type="button" class="sidebar-action-btn" id="btnNewFolder" title="New Folder" aria-label="New Folder">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 10v6"></path>
+                  <path d="M9 13h6"></path>
+                  <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path>
+                </svg>
+              </button>
+              <button type="button" class="sidebar-action-btn" id="btnCollapseFolders" title="Collapse Folders in Explorer" aria-label="Collapse Folders">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m7 20 5-5 5 5"></path>
+                  <path d="m7 4 5 5 5-5"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="sidebar-section-label">
+            <span>EXML WORKSPACE</span>
+          </div>
+
+          <div class="explorer-tree" id="fileExplorerTree" role="tree" aria-label="Workspace files and folders"></div>
+        </aside>
+
+        <div class="editor-main-column" id="editorMainColumn">
+          <!-- Open File Tabs Strip -->
+          <div class="editor-tabs-bar" id="editorTabsBar" role="tablist" aria-label="Open XML files"></div>
+
+          <!-- Main Split Workbench -->
+          <div class="workbench" id="workbench">
+        <!-- Left Pane: macOS Code Editor -->
+        <section class="pane pane-editor" id="editorPane" aria-label="XML Code Editor">
+          <div class="pane-header">
+            <span class="pane-title">Source</span>
+            <span class="pane-meta" id="editorCursorMeta">Ln 1, Col 1</span>
+          </div>
+
+          <div class="editor-shell" id="editorShell">
+            <div class="gutter" id="editorGutter" aria-hidden="true"></div>
+            <div class="code-stage" id="codeStage">
+              <div class="active-line-bar" id="activeLineBar" aria-hidden="true"></div>
+              <pre class="code-highlight" id="codeHighlight" aria-hidden="true"><code id="codeHighlightInner"></code></pre>
+              <textarea
+                id="xmlInput"
+                class="code-textarea"
+                spellcheck="false"
+                autocapitalize="off"
+                autocomplete="off"
+                autocorrect="off"
+                wrap="off"
+                aria-label="XML source input"
+                placeholder="Paste XML here or drop an .xml, .svg, .plist, or Android Vector file..."
+              ></textarea>
+            </div>
+          </div>
+        </section>
+
+        <!-- Resizable Split Divider -->
+        <div
+          class="split-resizer"
+          id="splitResizer"
+          role="separator"
+          aria-orientation="vertical"
+          aria-label="Resize editor and preview panes"
+          tabindex="0"
+        ></div>
+
+        <!-- Right Pane: Real-Time Live Preview -->
+        <section class="pane pane-preview" id="previewPane" aria-label="Live XML Preview">
+          <div class="pane-header">
+            <div class="pane-header-left">
+              <span class="pane-title" id="previewPaneTitle">Live Tree</span>
+              <span class="preview-kind-badge" id="previewKindBadge">Document</span>
+            </div>
+            <div class="pane-header-actions" id="previewContextActions">
+              <button type="button" class="mini-btn" id="btnExpandAll">Expand</button>
+              <button type="button" class="mini-btn" id="btnCollapseAll">Collapse</button>
+              <button type="button" class="mini-btn" id="btnCopyPreview" hidden>Copy Output</button>
+              <button type="button" class="mini-btn" id="btnSetBaseline" hidden>Set Baseline</button>
+              <button type="button" class="mini-btn" id="btnCompareFile" hidden>Compare File</button>
+            </div>
+          </div>
+
+          <!-- XPath Result Pill Bar when evaluating scalar/node XPath expressions -->
+          <div class="xpath-banner" id="xpathBanner" hidden>
+            <span class="xpath-badge">XPath</span>
+            <span class="xpath-result-text" id="xpathResultText"></span>
+          </div>
+
+          <!-- Inline Diagnostic Banner when XML has syntax errors -->
+          <div class="error-banner" id="errorBanner" hidden>
+            <div class="error-banner-body">
+              <span class="error-badge" id="errorLocationBadge">Line 1, Col 1</span>
+              <span class="error-message" id="errorMessageText">Malformed XML</span>
+            </div>
+            <button type="button" class="mini-btn error-jump-btn" id="btnJumpError">Jump to line</button>
+          </div>
+
+          <!-- Dynamic Preview Viewport -->
+          <div class="preview-viewport" id="previewViewport"></div>
+
+          <!-- Selected Node Inspector Drawer (visible in Tree mode) -->
+          <div class="node-inspector" id="nodeInspector" hidden>
+            <div class="inspector-header">
+              <span class="inspector-path" id="inspectorPath">/</span>
+              <div class="inspector-actions">
+                <button type="button" class="mini-btn" id="btnCopyXpath">Copy Path</button>
+                <button type="button" class="mini-btn" id="btnInspectorJump">Go to Line</button>
+              </div>
+            </div>
+            <div class="inspector-body" id="inspectorBody"></div>
+          </div>
+        </section>
+      </div>
+        </div>
+      </div>
+
+      <!-- Bottom Status Bar -->
+      <footer class="statusbar">
+        <div class="status-left">
+          <span class="stat-item"><strong id="statElements">0</strong> elements</span>
+          <span class="stat-dot" aria-hidden="true"></span>
+          <span class="stat-item"><strong id="statAttrs">0</strong> attributes</span>
+          <span class="stat-dot" aria-hidden="true"></span>
+          <span class="stat-item">depth <strong id="statDepth">0</strong></span>
+          <span class="stat-dot" aria-hidden="true"></span>
+          <span class="stat-item" id="statSize">0 B</span>
+          <span class="stat-item stat-ns" id="statNamespaces" hidden></span>
+          <span class="stat-item stat-snapshots" id="statSnapshots" hidden></span>
+        </div>
+        <div class="status-right">
+          <span class="shortcut-hint"><kbd>⌘/</kbd> Comment</span>
+          <span class="shortcut-hint"><kbd>⌘O</kbd> Import</span>
+          <span class="shortcut-hint"><kbd>⌘⇧F</kbd> Format</span>
+          <span class="shortcut-hint"><kbd>⌘S</kbd> Export</span>
+        </div>
+      </footer>
+
+      <!-- Drag & Drop Overlay -->
+      <div class="drop-overlay" id="dropOverlay" hidden>
+        <div class="drop-card">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <path d="M12 18v-6"></path>
+            <path d="m9 15 3-3 3 3"></path>
+          </svg>
+          <p class="drop-title">Drop XML file to preview</p>
+          <p class="drop-sub">Supports .xml, .svg, .plist, .xsd, .rss, .xhtml, and Android Vectors</p>
+        </div>
+      </div>
+
+      <!-- VS Code Context Menu -->
+      <div class="ctx-menu" id="explorerContextMenu" role="menu" hidden></div>
+    </main>
+  </div>
+
+  <!-- Subtle Toast Feedback -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
