@@ -67,6 +67,25 @@
               <path d="M7 7h10v10"></path>
             </svg>
           </button>
+
+          <button type="button" class="lumas-mobile-menu-btn" id="homeMobileMenuBtn" aria-label="Open navigation menu" aria-expanded="false">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <path d="M4 7h16M4 12h16M4 17h16"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div class="lumas-mobile-drawer" id="homeMobileDrawer" hidden>
+        <a href="#top" class="mobile-drawer-link">Overview</a>
+        <a href="#workbench-preview" class="mobile-drawer-link">Workbench</a>
+        <a href="#pillars" class="mobile-drawer-link">Architecture</a>
+        <a href="#features" class="mobile-drawer-link">Features</a>
+        <a href="#faq" class="mobile-drawer-link">Questions</a>
+        <div class="mobile-drawer-actions">
+          <button type="button" class="lumas-btn-primary" id="mobileDrawerGetStarted">Get Started</button>
+          <button type="button" class="lumas-btn-secondary" id="mobileDrawerGoEditor">Go to Editor →</button>
         </div>
       </div>
     </header>
@@ -209,6 +228,16 @@
                 </span>
                 <button type="button" class="mini-btn" id="homeStageEditThis">Open in Full Editor →</button>
               </div>
+            </div>
+
+            <!-- Mobile Preset Strip (visible when left rail collapses on phones/tablets) -->
+            <div class="stage-mobile-presets" id="homeStageMobilePresets" aria-label="Mobile presets">
+              <button type="button" class="stage-rail-btn is-active" data-home-sample="android">Android Vector</button>
+              <button type="button" class="stage-rail-btn" data-home-sample="svg">SVG Vector</button>
+              <button type="button" class="stage-rail-btn" data-home-sample="workspace">App Config</button>
+              <button type="button" class="stage-rail-btn" data-home-sample="plist">macOS Plist</button>
+              <button type="button" class="stage-rail-btn" data-home-sample="rss">RSS Feed</button>
+              <button type="button" class="stage-rail-btn" data-home-sample="pom">Maven POM</button>
             </div>
 
             <div class="stage-app-body">
@@ -712,6 +741,7 @@
 
       <!-- VS Code Layout: Left Explorer Sidebar + Right Tabs & Split Workbench -->
       <div class="editor-layout" id="editorLayout">
+        <div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
         <aside class="vscode-sidebar" id="editorSidebar" aria-label="File Explorer">
           <div class="sidebar-header">
             <span class="sidebar-title">Explorer</span>
@@ -750,6 +780,13 @@
         <div class="editor-main-column" id="editorMainColumn">
           <!-- Open File Tabs Strip -->
           <div class="editor-tabs-bar" id="editorTabsBar" role="tablist" aria-label="Open XML files"></div>
+
+          <!-- Mobile Pane Switcher (Split / Code / Preview on phones) -->
+          <div class="mobile-pane-bar" id="mobilePaneBar" role="tablist" aria-label="Mobile layout view">
+            <button type="button" class="mobile-pane-btn is-active" data-mobile-pane="split">Split</button>
+            <button type="button" class="mobile-pane-btn" data-mobile-pane="code">Code</button>
+            <button type="button" class="mobile-pane-btn" data-mobile-pane="preview">Preview</button>
+          </div>
 
           <!-- Main Split Workbench -->
           <div class="workbench" id="workbench">

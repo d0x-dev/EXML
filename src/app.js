@@ -99,6 +99,10 @@ const els = {
   lumasNavPill: document.getElementById('lumasNavPill'),
   homeNavLinks: Array.from(document.querySelectorAll('.lumas-nav-link')),
   homeThemeToggle: document.getElementById('homeThemeToggle'),
+  homeMobileMenuBtn: document.getElementById('homeMobileMenuBtn'),
+  homeMobileDrawer: document.getElementById('homeMobileDrawer'),
+  mobileDrawerGetStarted: document.getElementById('mobileDrawerGetStarted'),
+  mobileDrawerGoEditor: document.getElementById('mobileDrawerGoEditor'),
   navGoToEditor: document.getElementById('navGoToEditor'),
   heroGetStarted: document.getElementById('heroGetStarted'),
   heroGoEditor: document.getElementById('heroGoEditor'),
@@ -106,6 +110,7 @@ const els = {
   heroDeck: document.getElementById('heroDeck'),
   showcaseOpenEditor: document.getElementById('showcaseOpenEditor'),
   homeStageTabs: document.getElementById('homeStageTabs'),
+  homeStageMobilePresets: document.getElementById('homeStageMobilePresets'),
   homeStageModeTabs: document.getElementById('homeStageModeTabs'),
   homeStageFilename: document.getElementById('homeStageFilename'),
   homeStageStatus: document.getElementById('homeStageStatus'),
@@ -134,6 +139,8 @@ const els = {
   btnBackHome: document.getElementById('btnBackHome'),
   btnToggleSidebar: document.getElementById('btnToggleSidebar'),
   editorSidebar: document.getElementById('editorSidebar'),
+  sidebarBackdrop: document.getElementById('sidebarBackdrop'),
+  mobilePaneBar: document.getElementById('mobilePaneBar'),
   btnNewFile: document.getElementById('btnNewFile'),
   btnNewFolder: document.getElementById('btnNewFolder'),
   btnCollapseFolders: document.getElementById('btnCollapseFolders'),
@@ -250,6 +257,8 @@ function setView(viewName, updateHash = true) {
   }
 
   if (isEditor) {
+    if (els.homeMobileDrawer) els.homeMobileDrawer.hidden = true;
+    if (els.homeMobileMenuBtn) els.homeMobileMenuBtn.setAttribute('aria-expanded', 'false');
     // Clear home stage SVG DOM so <defs> gradient IDs never collide with #editorView
     els.homeStagePreview.innerHTML = '';
     syncEditorScroll();
@@ -284,8 +293,11 @@ function renderHomeStage(sampleId) {
   state.homeSampleId = sampleId;
   const sample = XML_SAMPLES.find((s) => s.id === sampleId) || XML_SAMPLES[0];
 
-  for (const btn of els.homeStageTabs.querySelectorAll('.stage-rail-btn')) {
-    btn.classList.toggle('is-active', btn.dataset.homeSample === sample.id);
+  for (const container of [els.homeStageTabs, els.homeStageMobilePresets]) {
+    if (!container) continue;
+    for (const btn of container.querySelectorAll('.stage-rail-btn')) {
+      btn.classList.toggle('is-active', btn.dataset.homeSample === sample.id);
+    }
   }
   els.homeStageFilename.textContent = sample.filename;
   els.homeStageInput.value = sample.content;
@@ -462,6 +474,45 @@ function initHomeInteractions() {
 
   els.homeThemeToggle.addEventListener('click', toggleTheme);
 
+  // Mobile header menu drawer
+  const setMobileDrawer = (open) => {
+    if (!els.homeMobileDrawer || !els.homeMobileMenuBtn) return;
+    els.homeMobileDrawer.hidden = !open;
+    els.homeMobileMenuBtn.setAttribute('aria-expanded', String(open));
+  };
+
+  if (els.homeMobileMenuBtn && els.homeMobileDrawer) {
+    els.homeMobileMenuBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setMobileDrawer(els.homeMobileDrawer.hidden);
+    });
+    for (const link of els.homeMobileDrawer.querySelectorAll('.mobile-drawer-link')) {
+      link.addEventListener('click', () => setMobileDrawer(false));
+    }
+    document.addEventListener('click', (e) => {
+      if (
+        !els.homeMobileDrawer.hidden &&
+        !els.homeMobileDrawer.contains(e.target) &&
+        !els.homeMobileMenuBtn.contains(e.target)
+      ) {
+        setMobileDrawer(false);
+      }
+    });
+  }
+
+  if (els.mobileDrawerGetStarted) {
+    els.mobileDrawerGetStarted.addEventListener('click', () => {
+      setMobileDrawer(false);
+      openGetStartedModal();
+    });
+  }
+  if (els.mobileDrawerGoEditor) {
+    els.mobileDrawerGoEditor.addEventListener('click', () => {
+      setMobileDrawer(false);
+      setView('editor');
+    });
+  }
+
   // Navigation CTAs
   const goEditor = () => setView('editor');
   els.navGoToEditor.addEventListener('click', goEditor);
@@ -497,8 +548,11 @@ function initHomeInteractions() {
   }
 
   // Home stage rail presets, mode tabs, live editing, & transfer to full editor
-  for (const btn of els.homeStageTabs.querySelectorAll('.stage-rail-btn')) {
-    btn.addEventListener('click', () => renderHomeStage(btn.dataset.homeSample));
+  for (const container of [els.homeStageTabs, els.homeStageMobilePresets]) {
+    if (!container) continue;
+    for (const btn of container.querySelectorAll('.stage-rail-btn')) {
+      btn.addEventListener('click', () => renderHomeStage(btn.dataset.homeSample));
+    }
   }
 
   for (const tab of els.homeStageModeTabs.querySelectorAll('.stage-tab')) {
@@ -645,6 +699,22 @@ function toggleSidebar(force = null) {
   state.sidebarOpen = force === null ? !state.sidebarOpen : Boolean(force);
   els.editorSidebar.classList.toggle('is-collapsed', !state.sidebarOpen);
   els.btnToggleSidebar.setAttribute('aria-pressed', String(state.sidebarOpen));
+  if (els.sidebarBackdrop) {
+    els.sidebarBackdrop.hidden = !state.sidebarOpen;
+  }
+}
+
+function setMobilePane(pane) {
+  if (!els.workbench || !els.mobilePaneBar) return;
+  els.workbench.dataset.mobilePane = pane;
+  for (const btn of els.mobilePaneBar.querySelectorAll('.mobile-pane-btn')) {
+    const active = btn.dataset.mobilePane === pane;
+    btn.classList.toggle('is-active', active);
+    btn.setAttribute('aria-pressed', String(active));
+  }
+  if (pane !== 'preview') {
+    requestAnimationFrame(() => syncEditorScroll());
+  }
 }
 
 function switchToFile(fileId, autoPickMode = true) {
@@ -685,6 +755,10 @@ function switchToFile(fileId, autoPickMode = true) {
     } else {
       setPreviewMode('tree');
     }
+  }
+
+  if (window.innerWidth <= 780 && state.sidebarOpen) {
+    toggleSidebar(false);
   }
 }
 
@@ -2712,6 +2786,16 @@ function bindEvents() {
   els.statusPill.addEventListener('click', jumpError);
 
   // Drag & drop anywhere in editor
+  if (els.sidebarBackdrop) {
+    els.sidebarBackdrop.addEventListener('click', () => toggleSidebar(false));
+  }
+
+  if (els.mobilePaneBar) {
+    for (const btn of els.mobilePaneBar.querySelectorAll('.mobile-pane-btn')) {
+      btn.addEventListener('click', () => setMobilePane(btn.dataset.mobilePane || 'split'));
+    }
+  }
+
   window.addEventListener('dragenter', (e) => {
     if (state.view !== 'editor') return;
     e.preventDefault();
@@ -2763,6 +2847,10 @@ function bootstrap() {
   applyTheme(savedTheme);
   applyEditorFontSize();
   renderHomeStage('android');
+  setMobilePane('split');
+  if (window.innerWidth <= 780) {
+    toggleSidebar(false);
+  }
 
   const activeFile = getEntry(state.vfs, state.vfs.activeFileId) || state.vfs.nodes.find((n) => n.type === 'file');
   if (activeFile) {
